@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Encryption/Decryption App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔐 Advanced Encryption/Decryption Tool</h1>
+            <p>Secure your text messages and files with multiple cipher algorithms</p>
+        </header>
+
+        <main>
+            <!-- Tab Navigation -->
+            <div class="tab-navigation">
+                <button class="tab-btn active" data-tab="text">📝 Text Encryption</button>
+                <button class="tab-btn" data-tab="file">📁 File Encryption</button>
+            </div>
+
+            <!-- Text Encryption Tab -->
+            <div id="text-tab" class="tab-content active">
+                <div class="form-section">
+                    <div class="input-group">
+                        <label for="inputText">Enter Text:</label>
+                        <textarea id="inputText" placeholder="Type your message here..." rows="4"></textarea>
+                    </div>
+
+                    <div class="controls">
+                        <div class="cipher-selection">
+                            <label for="cipherType">Cipher Type:</label>
+                            <select id="cipherType">
+                                <option value="caesar">Caesar Cipher</option>
+                                <option value="vigenere">Vigenère Cipher</option>
+                                <option value="custom">Custom XOR Cipher</option>
+                            </select>
+                        </div>
+
+                        <div class="key-input">
+                            <label for="key">Key:</label>
+                            <input type="text" id="key" placeholder="Enter key">
+                            <small id="keyHelp">Numeric key for Caesar, alphabetic for Vigenère, any string for Custom</small>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button id="encryptBtn" class="btn primary">🔒 Encrypt</button>
+                        <button id="decryptBtn" class="btn secondary">🔓 Decrypt</button>
+                        <button id="clearBtn" class="btn clear">🗑️ Clear</button>
+                    </div>
+
+                    <div class="result-section">
+                        <label for="outputText">Result:</label>
+                        <textarea id="outputText" readonly rows="4" placeholder="Result will appear here..."></textarea>
+                        <button id="copyBtn" class="btn copy">📋 Copy Result</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- File Encryption Tab -->
+            <div id="file-tab" class="tab-content">
+                <div class="form-section">
+                    <div class="file-operation-tabs">
+                        <button class="file-tab-btn active" data-operation="encrypt">🔒 Encrypt File</button>
+                        <button class="file-tab-btn" data-operation="decrypt">🔓 Decrypt File</button>
+                    </div>
+
+                    <!-- File Encryption -->
+                    <div id="encrypt-operation" class="file-operation active">
+                        <div class="input-group">
+                            <label for="fileInput">Select File to Encrypt:</label>
+                            <div class="file-input-container">
+                                <input type="file" id="fileInput" accept=".pdf,.txt,.docx,.jpg,.jpeg,.png,.zip,.csv">
+                                <div class="file-input-display">
+                                    <span id="fileName">No file selected</span>
+                                    <button type="button" class="browse-btn">Browse Files</button>
+                                </div>
+                            </div>
+                            <small>Supported: PDF, TXT, DOCX, JPG, PNG, ZIP, CSV (Max: 16MB)</small>
+                        </div>
+
+                        <div class="controls">
+                            <div class="cipher-selection">
+                                <label for="fileCipherType">Encryption Method:</label>
+                                <select id="fileCipherType">
+                                    <option value="advanced">Advanced (AES-256) - Recommended</option>
+                                    <option value="custom">Custom XOR</option>
+                                    <option value="caesar">Caesar (Demo only)</option>
+                                    <option value="vigenere">Vigenère (Demo only)</option>
+                                </select>
+                            </div>
+
+                            <div class="key-input">
+                                <label for="fileKey">Encryption Password:</label>
+                                <input type="password" id="fileKey" placeholder="Enter strong password">
+                                <small>Use a strong password for better security</small>
+                            </div>
+                        </div>
+
+                        <button id="encryptFileBtn" class="btn primary full-width">🔒 Encrypt File</button>
+                    </div>
+
+                    <!-- File Decryption -->
+                    <div id="decrypt-operation" class="file-operation">
+                        <div class="input-group">
+                            <label for="encryptedFileInput">Select Encrypted File (.enc):</label>
+                            <div class="file-input-container">
+                                <input type="file" id="encryptedFileInput" accept=".enc">
+                                <div class="file-input-display">
+                                    <span id="encryptedFileName">No file selected</span>
+                                    <button type="button" class="browse-btn">Browse Files</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="controls">
+                            <div class="cipher-selection">
+                                <label for="decryptCipherType">Decryption Method:</label>
+                                <select id="decryptCipherType">
+                                    <option value="advanced">Advanced (AES-256)</option>
+                                    <option value="custom">Custom XOR</option>
+                                    <option value="caesar">Caesar</option>
+                                    <option value="vigenere">Vigenère</option>
+                                </select>
+                            </div>
+
+                            <div class="key-input">
+                                <label for="decryptKey">Decryption Password:</label>
+                                <input type="password" id="decryptKey" placeholder="Enter password">
+                            </div>
+
+                            <div class="key-input">
+                                <label for="originalExtension">Original File Extension:</label>
+                                <select id="originalExtension">
+                                    <option value=".pdf">PDF (.pdf)</option>
+                                    <option value=".txt">Text (.txt)</option>
+                                    <option value=".docx">Word Document (.docx)</option>
+                                    <option value=".jpg">JPEG Image (.jpg)</option>
+                                    <option value=".png">PNG Image (.png)</option>
+                                    <option value=".zip">ZIP Archive (.zip)</option>
+                                    <option value=".csv">CSV File (.csv)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button id="decryptFileBtn" class="btn secondary full-width">🔓 Decrypt File</button>
+                    </div>
+
+                    <!-- File Results -->
+                    <div id="fileResult" class="file-result" style="display: none;">
+                        <div class="result-info">
+                            <h3 id="operationStatus"></h3>
+                            <p id="fileDetails"></p>
+                            <button id="downloadBtn" class="btn success">📥 Download File</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="errorMessage" class="error-message"></div>
+        </main>
+
+        <footer>
+            <div class="info-cards">
+                <div class="card">
+                    <h3>Text Encryption</h3>
+                    <p>Secure your messages with Caesar, Vigenère, or XOR ciphers.</p>
+                </div>
+                <div class="card">
+                    <h3>File Encryption</h3>
+                    <p>Encrypt any file type with AES-256 or custom algorithms. Files get .enc extension.</p>
+                </div>
+                <div class="card">
+                    <h3>Security Features</h3>
+                    <p>Advanced mode uses industry-standard AES encryption for maximum security.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
